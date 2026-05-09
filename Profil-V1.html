@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Mindshift KI — Über Dirk Brusch · V1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   MINDSHIFT KI — ÜBER DIRK BRUSCH · V1
+   Designsystem 1:1 aus V20 übernommen
+   ========================================================== */
+
+:root {
+    --midnight: #0A1628;
+    --navy: #0B3D91;
+    --gold: #B8935A;
+    --gold-light: #D4B675;
+    --gold-soft: #E8D9B8;
+    --burgundy: #7A1522;
+    --ink: #1A1A1A;
+    --smoke: #555555;
+    --ivory: #F6F2E9;
+    --cream: #FAF8F3;
+    --paper: #FFFFFF;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background: var(--smoke);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.page {
+    width: 210mm;
+    height: 297mm;
+    background: var(--cream);
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+.page:last-child { page-break-after: auto; }
+
+.page-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: calc(297mm - 17mm);
+    padding: 22mm 20mm 0 20mm;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.page.cover,
+.page.invitation {
+    display: block;
+    padding: 0;
+}
+
+.page-footer {
+    flex: 0 0 auto;
+    margin: 0 20mm;
+    padding: 4mm 0 10mm 0;
+    border-top: 0.5px solid var(--gold);
+    background: var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5pt;
+    color: var(--smoke);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 10;
+}
+.page.cover .page-footer,
+.page.invitation .page-footer {
+    background: transparent;
+    border-top: none;
+}
+.page-footer .mark { display: none; }
+.page-footer .num {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 10pt;
+    letter-spacing: 0;
+}
+.page-footer::before {
+    content: "Über Dirk Brusch · dirk.brusch@mindshift-ki.de";
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 10pt;
+    color: var(--midnight);
+    text-transform: none;
+    letter-spacing: 0;
+    order: -1;
+}
+.page.cover .page-footer::before,
+.page.invitation .page-footer::before { content: none; }
+
+.label {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+/* =============== COVER =============== */
+.cover {
+    background: var(--midnight);
+    color: var(--ivory);
+    padding: 0;
+}
+.cover-inner {
+    padding: 22mm 22mm 22mm 22mm;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.cover-corner-rule {
+    position: absolute;
+    left: 22mm;
+    top: 22mm;
+    width: 40mm;
+    height: 1px;
+    background: var(--gold);
+}
+.cover-bottom-rule {
+    position: absolute;
+    right: 22mm;
+    bottom: 22mm;
+    width: 40mm;
+    height: 1px;
+    background: var(--gold);
+}
+.cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 4mm;
+    margin-bottom: 20mm;
+}
+.cover-brand img {
+    width: 55mm;
+    height: auto;
+    display: block;
+}
+.cover-meta {
+    text-align: right;
+    font-size: 8.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    line-height: 1.6;
+}
+.cover-middle {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.cover-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1.8;
+    text-align: center;
+    max-width: 150mm;
+    margin: 0 auto 10mm auto;
+    font-weight: 500;
+}
+.cover-headline-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12mm;
+}
+.cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 52pt;
+    line-height: 1.0;
+    color: var(--ivory);
+    margin: 0;
+    flex: 1;
+    text-align: left;
+    white-space: nowrap;
+    height: 73.4mm;
+}
+.cover-title em {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 300;
+}
+.portrait-block {
+    width: 55mm;
+    flex-shrink: 0;
+    text-align: center;
+}
+.portrait-frame {
+    width: 55mm;
+    height: 73.4mm;
+    border: 0.5mm solid var(--gold);
+    padding: 2mm;
+    background: var(--cream);
+    overflow: hidden;
+}
+.portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: saturate(0.88) contrast(1.02);
+}
+.portrait-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 8pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-top: 4mm;
+    font-weight: 500;
+}
+.portrait-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 10pt;
+    color: var(--gold);
+    margin-top: 1mm;
+}
+.cover-byline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19pt;
+    line-height: 1.3;
+    color: var(--gold-light);
+    text-align: center;
+    margin-top: 20mm;
+}
+.cover-byline .gold { color: var(--gold); }
+
+/* =============== INNER PAGE =============== */
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6mm;
+    border-bottom: 0.5px solid var(--gold);
+    margin-bottom: 12mm;
+}
+.page-head .section {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13pt;
+    color: var(--midnight);
+}
+.logo-inline {
+    width: 38mm;
+    height: auto;
+    display: block;
+}
+
+h1.chapter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 32pt;
+    line-height: 1.1;
+    color: var(--midnight);
+    letter-spacing: -0.01em;
+    margin: 0 0 6mm 0;
+}
+h1.chapter-title em {
+    font-style: italic;
+    color: var(--burgundy);
+}
+
+p.lede {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14pt;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 6mm;
+    max-width: 160mm;
+}
+
+p {
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 3mm;
+}
+strong { font-weight: 600; color: var(--ink); }
+em { font-style: italic; color: var(--burgundy); }
+
+/* =============== TRINITÄT (Seite 2) =============== */
+.trinity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6mm;
+    margin-top: 4mm;
+    margin-bottom: 6mm;
+}
+.trinity-card {
+    border-top: 1.5px solid var(--gold);
+    padding: 3mm 0 0 0;
+}
+.trinity-card .role-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: var(--gold);
+    margin-bottom: 2mm;
+    letter-spacing: 0.02em;
+}
+.trinity-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19pt;
+    line-height: 1.15;
+    color: var(--midnight);
+    font-weight: 400;
+    margin: 0 0 3mm 0;
+}
+.trinity-card .role-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12pt;
+    color: var(--burgundy);
+    line-height: 1.35;
+    margin-bottom: 3mm;
+}
+.trinity-card p {
+    font-size: 10pt;
+    line-height: 1.5;
+    margin-bottom: 2mm;
+}
+
+.lone-claim {
+    margin-top: 6mm;
+    padding: 5mm 6mm;
+    border-left: 2px solid var(--gold);
+    background: rgba(184, 147, 90, 0.05);
+}
+.lone-claim .claim-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    margin-bottom: 2mm;
+}
+.lone-claim .claim-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17pt;
+    line-height: 1.3;
+    color: var(--midnight);
+}
+.lone-claim .claim-text em {
+    color: var(--burgundy);
+    font-style: italic;
+}
+
+/* =============== BRUCH (Seite 3) =============== */
+.biography-waves {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2mm;
+    margin: 2mm 0 6mm 0;
+    padding: 4mm 0;
+    border-top: 0.5px solid var(--gold);
+    border-bottom: 0.5px solid var(--gold);
+}
+.wave {
+    text-align: center;
+}
+.wave .wave-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13pt;
+    color: var(--gold);
+    margin-bottom: 1mm;
+}
+.wave .wave-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    line-height: 1.3;
+}
+.pull-quote {
+    margin: 4mm 0 5mm 0;
+    padding: 1mm 0 1mm 8mm;
+    border-left: 2px solid var(--burgundy);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15pt;
+    line-height: 1.35;
+    color: var(--midnight);
+    max-width: 165mm;
+}
+.pull-quote em { color: var(--burgundy); }
+
+/* =============== HALTUNG (Seite 4) =============== */
+.creed {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3mm;
+    margin-top: 3mm;
+}
+.creed-item {
+    display: grid;
+    grid-template-columns: 16mm 1fr;
+    gap: 6mm;
+    align-items: baseline;
+    padding: 3mm 0;
+    border-bottom: 0.5px solid var(--gold-soft);
+}
+.creed-item:last-child { border-bottom: none; }
+.creed-item .creed-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22pt;
+    color: var(--gold);
+    line-height: 1;
+}
+.creed-item .creed-body {
+    font-family: 'Cormorant Garamond', serif;
+}
+.creed-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16pt;
+    line-height: 1.2;
+    color: var(--midnight);
+    font-weight: 400;
+    margin: 0 0 1.5mm 0;
+}
+.creed-item h4 em {
+    color: var(--burgundy);
+    font-style: italic;
+}
+.creed-item .creed-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+}
+
+/* =============== NICHT (Seite 5) =============== */
+.not-list {
+    margin-top: 3mm;
+}
+.not-item {
+    display: grid;
+    grid-template-columns: 18mm 1fr;
+    gap: 6mm;
+    padding: 4mm 0;
+    border-top: 0.5px solid var(--gold-soft);
+}
+.not-item:first-child { border-top: 1.5px solid var(--gold); }
+.not-item:last-child { border-bottom: 1.5px solid var(--gold); }
+.not-item .not-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    font-weight: 500;
+    padding-top: 1.5mm;
+}
+.not-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15pt;
+    line-height: 1.25;
+    color: var(--midnight);
+    font-weight: 400;
+    margin: 0 0 2mm 0;
+}
+.not-item h4 em { color: var(--burgundy); font-style: italic; }
+.not-item p {
+    font-size: 10pt;
+    line-height: 1.5;
+    margin: 0;
+    color: var(--ink);
+}
+
+/* =============== INVITATION (Seite 6) =============== */
+.invitation {
+    background: var(--midnight);
+    color: var(--ivory);
+}
+.invitation-inner {
+    padding: 30mm 22mm 18mm 22mm;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+.invitation-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 5mm;
+    border-bottom: 0.5px solid var(--gold);
+    margin-bottom: 8mm;
+}
+.invitation-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13pt;
+    color: var(--gold);
+}
+.invitation-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 32pt;
+    line-height: 1.1;
+    color: var(--ivory);
+    margin: 0 0 6mm 0;
+    letter-spacing: -0.01em;
+}
+.invitation-title em {
+    font-style: italic;
+    color: var(--gold);
+}
+.invitation-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15pt;
+    line-height: 1.5;
+    color: var(--gold-light);
+    margin: 0 0 5mm 0;
+    max-width: 165mm;
+}
+.invitation-body em { color: var(--gold); font-style: italic; }
+.invitation-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14pt;
+    color: var(--gold);
+    line-height: 1.4;
+    padding: 1mm 0 1mm 8mm;
+    border-left: 2px solid var(--gold);
+    margin: 4mm 0 6mm 0;
+    max-width: 160mm;
+}
+.invitation-contact {
+    margin-top: auto;
+    padding-top: 5mm;
+    border-top: 0.5px solid var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.invitation-contact .author {
+    display: flex;
+    gap: 6mm;
+    align-items: center;
+}
+.invitation-contact .photo {
+    width: 30mm;
+    height: 30mm;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--cream);
+    flex-shrink: 0;
+}
+.invitation-contact .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18pt;
+    color: var(--ivory);
+    line-height: 1;
+    margin-bottom: 2mm;
+}
+.invitation-contact .role {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12pt;
+    color: var(--gold);
+    margin-bottom: 2mm;
+}
+.invitation-contact .tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: var(--gold-light);
+}
+.invitation-contact .details {
+    text-align: right;
+    font-family: 'Inter', sans-serif;
+    font-size: 10pt;
+    color: var(--gold-light);
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+}
+</style>
+</head>
+<body>
+
+
+<!-- ===================================================================
+     SEITE 1 · COVER
+     =================================================================== -->
+<section class="page cover">
+    <div class="cover-inner">
+        <div class="cover-corner-rule"></div>
+        <div class="cover-bottom-rule"></div>
+
+        <div class="cover-top">
+            <div class="cover-brand">
+                <img src="logo-dark.svg" alt="Mindshift KI — Mensch führt. KI folgt.">
+            </div>
+            <div class="cover-meta">
+                Über den Mandatsträger<br>
+                <span class="date">April 2026</span>
+            </div>
+        </div>
+
+        <div class="cover-middle">
+
+            <div class="cover-label">
+                Begleitdokument zur Positionierung —<br>
+                der Mensch hinter dem Mandat.
+            </div>
+
+            <div class="cover-headline-row">
+                <h1 class="cover-title">Drei Rollen.<br>Eine Person.<br>Eine <em>seltene</em><br>Kombination.</h1>
+
+                <div class="portrait-block">
+                    <div class="portrait-frame">
+                        <img src="portrait-dirk.png" alt="Dirk Brusch">
+                    </div>
+                    <div class="portrait-caption">Dirk Brusch</div>
+                    <div class="portrait-role">Interim-Mandat für KI-Transformation</div>
+                </div>
+            </div>
+
+            <div class="cover-byline">
+                Consultant. Mindset-Coach. KI-Praktiker. &nbsp;—&nbsp; <span class="gold">Drei Disziplinen, eine Person.</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ===================================================================
+     SEITE 2 · DIE TRINITÄT
+     =================================================================== -->
+<section class="page">
+    <div class="page-body">
+        <div class="page-head">
+            <div class="section">1 &nbsp;·&nbsp; Die Trinität</div>
+            <img src="logo-light.svg" alt="Mindshift KI" class="logo-inline">
+        </div>
+
+        <div class="label">Warum eine Person und nicht drei Dienstleister</div>
+
+        <h1 class="chapter-title" style="margin-top: 3mm;">
+            Consultant. Mindset-Coach. KI-Praktiker.<br>
+            Drei Disziplinen, die sich sonst nie in einer <em>Person</em> treffen.
+        </h1>
+
+        <p class="lede">
+            KI-Transformation verlangt drei Sprachen gleichzeitig: die des Geschäfts, die des Menschen und die der Technik. Der Markt liefert sie getrennt — durch drei Anbieter, drei Verträge, drei Rechnungen. Dazwischen geht die Reihenfolge verloren. Hier nicht.
+        </p>
+
+        <div class="trinity-grid">
+
+            <div class="trinity-card">
+                <div class="role-num">I.</div>
+                <h3>Der Consultant.</h3>
+                <div class="role-lead">Engpass vor Werkzeug. Geschäft vor Technik.</div>
+                <p>37 Jahre an Vorstandsentscheidungen, Business Cases und Eskalationen. Ich suche den echten Engpass — nicht den, der gerade gut klingt. Ohne Fachbereichs-Sponsor kein Start.</p>
+            </div>
+
+            <div class="trinity-card">
+                <div class="role-num">II.</div>
+                <h3>Der Mindset-Coach.</h3>
+                <div class="role-lead">Veränderung beginnt im Kopf, nicht im System.</div>
+                <p>KI verändert zuerst die Menschen, dann die Prozesse. Angst benennen, Fehlerkultur etablieren, Haltung ändern — das ist Handwerk. Und es passiert synchron zur Technik, nicht davor und nicht danach.</p>
+            </div>
+
+            <div class="trinity-card">
+                <div class="role-num">III.</div>
+                <h3>Der KI-Praktiker.</h3>
+                <div class="role-lead">Technik, die in Arbeit eingeschnitten wird — nicht angeklebt.</div>
+                <p>Sieben Technologie-Paradigmen als Beteiligter, nicht als Beobachter. Ich weiß, wo KI trägt, wo sie bröckelt und wann ein Pilot besser sterben darf. Das Werkzeug dient dem Problem. Nie umgekehrt.</p>
+            </div>
+
+        </div>
+
+        <div class="lone-claim">
+            <div class="claim-lead">Die Marktlücke, in der diese Marke steht</div>
+            <div class="claim-text">
+                Der Markt teilt sich in <em>Tech-Implementierer ohne Mensch</em> und <em>Change-Berater ohne Technik</em>. Dazwischen liegt eine Lücke — und darin arbeite ich.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="page-footer">
+        <span class="mark"></span>
+        <span class="num">02</span>
+    </div>
+</section>
+
+
+<!-- ===================================================================
+     SEITE 3 · DER BRUCH
+     =================================================================== -->
+<section class="page">
+    <div class="page-body">
+        <div class="page-head">
+            <div class="section">2 &nbsp;·&nbsp; Der Bruch</div>
+            <img src="logo-light.svg" alt="Mindshift KI" class="logo-inline">
+        </div>
+
+        <div class="label">Warum ich mit 64 noch einmal beginne</div>
+
+        <h1 class="chapter-title" style="margin-top: 3mm;">
+            Sieben Mal habe ich die gleiche Frage <em>nicht</em> gestellt.<br>
+            Das achte Mal stelle ich sie zuerst.
+        </h1>
+
+        <div class="biography-waves">
+            <div class="wave"><div class="wave-num">I.</div><div class="wave-name">Client<br>Server</div></div>
+            <div class="wave"><div class="wave-num">II.</div><div class="wave-name">Internet</div></div>
+            <div class="wave"><div class="wave-num">III.</div><div class="wave-name">Mobile</div></div>
+            <div class="wave"><div class="wave-num">IV.</div><div class="wave-name">Cloud</div></div>
+            <div class="wave"><div class="wave-num">V.</div><div class="wave-name">Big Data</div></div>
+            <div class="wave"><div class="wave-num">VI.</div><div class="wave-name">KI —<br>Welle 1</div></div>
+            <div class="wave"><div class="wave-num">VII.</div><div class="wave-name">KI —<br>Welle 2</div></div>
+        </div>
+
+        <p class="lede">
+            Seit 1987 in der IT-Verantwortung. Sieben Technologie-Paradigmen als Beteiligter erlebt — nicht aus der Analysten-Perspektive, sondern aus der, in der Entscheidungen gefällt und Rechnungen bezahlt werden. Irgendwann fiel mir ein Muster auf, das ich jahrelang übersehen hatte.
+        </p>
+
+        <div class="pull-quote">
+            „Es gab einen Moment, an dem mir klar wurde, dass ich <em>sieben Mal falsch abgebogen</em> war. Sieben Mal hatte ich dieselbe Frage nicht gestellt: <em>Wer soll das eigentlich tragen?</em> Die Menschen, die am Ende vor dem Bildschirm sitzen, waren in keinem meiner Projektpläne aufgetaucht. Sie waren nicht Stakeholder. Sie waren Menschen. Und ich hatte sie übersehen, sieben Mal, drei Jahrzehnte lang."
+        </div>
+
+        <p>
+            Es gibt ein konkretes Bild dazu. Ein Rollout, Jahre her. Die Server liefen. Der Vorstand stieß mit Sekt an. Am nächsten Morgen ging ich durch die Abteilung und sah eine langjährige Sachbearbeiterin vor ihrem Bildschirm sitzen — verzweifelt, weil ihr niemand das neue System erklärt hatte. In diesem Moment habe ich begriffen: <em>Wir feiern die Technik und verlieren die Menschen.</em>
+        </p>
+
+        <p>
+            Ich bin heute 64. Ich hätte keinen Grund, noch einmal zu beginnen. Ich habe einen. Der Mensch, der sieben Wellen davor gesehen hat, sollte die achte begleiten — mit der Frage, die in den sieben davor gefehlt hat.
+        </p>
+
+    </div>
+
+    <div class="page-footer">
+        <span class="mark"></span>
+        <span class="num">03</span>
+    </div>
+</section>
+
+
+<!-- ===================================================================
+     SEITE 4 · HALTUNG
+     =================================================================== -->
+<section class="page">
+    <div class="page-body">
+        <div class="page-head">
+            <div class="section">3 &nbsp;·&nbsp; Haltung</div>
+            <img src="logo-light.svg" alt="Mindshift KI" class="logo-inline">
+        </div>
+
+        <div class="label">Fünf Überzeugungen, die nicht verhandelbar sind</div>
+
+        <h1 class="chapter-title" style="margin-top: 3mm;">
+            Methoden ändern sich. <em>Haltung</em> nicht.
+        </h1>
+
+        <p class="lede">
+            Diese fünf Sätze sind keine Claims. Sie sind das, was ich nach sieben Wellen nicht mehr zur Diskussion stelle — auch nicht im Erstgespräch, auch nicht gegen Umsatz.
+        </p>
+
+        <div class="creed">
+
+            <div class="creed-item">
+                <div class="creed-num">I.</div>
+                <div class="creed-body">
+                    <h4>Mensch zuerst. Dann Geschäft. Dann <em>Technik</em>.</h4>
+                    <p class="creed-text">Drei Ebenen, eine Reihenfolge. Wer sie dreht, wird sie später teuer erklären. Ich habe das siebenmal gesehen — und nie andersherum.</p>
+                </div>
+            </div>
+
+            <div class="creed-item">
+                <div class="creed-num">II.</div>
+                <div class="creed-body">
+                    <h4>Nicht die Technik steuert. <em>Sie</em> steuern.</h4>
+                    <p class="creed-text">Sobald ein Vorstand anfängt, von „der KI" zu sprechen, als wäre sie ein eigenes Subjekt, ist der Boden schon verloren. Ich halte ihn — auch gegen die Begeisterung des Hauses.</p>
+                </div>
+            </div>
+
+            <div class="creed-item">
+                <div class="creed-num">III.</div>
+                <div class="creed-body">
+                    <h4>Wirkung vor <em>Aktivität</em>.</h4>
+                    <p class="creed-text">Keine Phase wird abgeschlossen, bevor sie gewirkt hat. Was nicht wirkt, wird nicht fortgeführt — auch nicht, wenn es bereits bezahlt ist. Auch nicht, wenn es gut aussieht.</p>
+                </div>
+            </div>
+
+            <div class="creed-item">
+                <div class="creed-num">IV.</div>
+                <div class="creed-body">
+                    <h4>Ein Verantwortlicher. Ein Netzwerk, das <em>trägt</em>.</h4>
+                    <p class="creed-text">Ich führe Ihr Vorhaben persönlich. Wo technische Tiefe gebraucht wird, arbeite ich mit einem kleinen Kreis ausgewählter Partner. Keine Subunternehmer-Kette. Ein Ensemble mit einem Dirigenten.</p>
+                </div>
+            </div>
+
+            <div class="creed-item">
+                <div class="creed-num">V.</div>
+                <div class="creed-body">
+                    <h4>Ich verkaufe keine Zukunft. Ich <em>erkenne sie wieder</em>.</h4>
+                    <p class="creed-text">Was heute als Umbruch verkauft wird, habe ich in anderer Form schon erlebt. Das schützt vor Euphorie — und vor Lähmung. Muster schlagen Trends.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="page-footer">
+        <span class="mark"></span>
+        <span class="num">04</span>
+    </div>
+</section>
+
+
+<!-- ===================================================================
+     SEITE 5 · WAS ICH NICHT MACHE
+     =================================================================== -->
+<section class="page">
+    <div class="page-body">
+        <div class="page-head">
+            <div class="section">4 &nbsp;·&nbsp; Die Absagen</div>
+            <img src="logo-light.svg" alt="Mindshift KI" class="logo-inline">
+        </div>
+
+        <div class="label">Was ich bewusst nicht mache</div>
+
+        <h1 class="chapter-title" style="margin-top: 3mm;">
+            Ein klares <em>Nein</em> schützt ein belastbares Ja.
+        </h1>
+
+        <p class="lede">
+            Wer Verantwortung für Transformation übernimmt, muss auch Aufträge ablehnen können. Die folgenden fünf Konstellationen führe ich nicht — nicht, weil sie unanständig sind, sondern weil ich sie nicht verantworten könnte.
+        </p>
+
+        <div class="not-list">
+
+            <div class="not-item">
+                <div class="not-tag">Absage I</div>
+                <div>
+                    <h4>Beratung mit <em>verdeckter</em> Delegation.</h4>
+                    <p>Wer einen Solo-Berater erwartet, der heimlich outsourct, ist hier falsch. Ich mache das Netzwerk transparent. Das ist kein Makel — das ist das Modell.</p>
+                </div>
+            </div>
+
+            <div class="not-item">
+                <div class="not-tag">Absage II</div>
+                <div>
+                    <h4>KI als <em>Feigenblatt</em>.</h4>
+                    <p>Wer nur den Eindruck von Modernisierung kaufen will, ohne Bereitschaft zur Veränderung, ist bei mir falsch. Das kostet Ihre Menschen — und meine Glaubwürdigkeit.</p>
+                </div>
+            </div>
+
+            <div class="not-item">
+                <div class="not-tag">Absage III</div>
+                <div>
+                    <h4>Werkzeug zuerst, <em>Problem</em> danach.</h4>
+                    <p>Wenn das Werkzeug vor dem Geschäftsproblem feststeht, lehne ich ab. Das ist keine Prinzipienreiterei — das ist die einzige Art, wie diese Arbeit nicht scheitert.</p>
+                </div>
+            </div>
+
+            <div class="not-item">
+                <div class="not-tag">Absage IV</div>
+                <div>
+                    <h4>Das <em>Pilothaus</em>.</h4>
+                    <p>Wenn bereits zwanzig Piloten laufen und der Wunsch ist, einen weiteren anzulegen, lehne ich ab. Ich helfe, aufzuräumen — nicht, mehr Unordnung zu produzieren.</p>
+                </div>
+            </div>
+
+            <div class="not-item">
+                <div class="not-tag">Absage V</div>
+                <div>
+                    <h4>Preisverhandlung vor <em>Inhalt</em>.</h4>
+                    <p>Wer vor dem Erstgespräch nach Tagessätzen fragt, sucht einen Dienstleister, keinen Partner. Das ist legitim — aber an anderer Stelle besser aufgehoben.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="page-footer">
+        <span class="mark"></span>
+        <span class="num">05</span>
+    </div>
+</section>
+
+
+<!-- ===================================================================
+     SEITE 6 · EINLADUNG
+     =================================================================== -->
+<section class="page invitation">
+    <div class="invitation-inner">
+
+        <div class="invitation-head">
+            <div class="invitation-label">5 &nbsp;·&nbsp; Die Einladung</div>
+            <img src="logo-dark.svg" alt="Mindshift KI" class="logo-inline">
+        </div>
+
+        <h1 class="invitation-title">
+            Sie kennen jetzt den <em>Menschen</em>.<br>
+            Die nächste Entscheidung ist Ihre.
+        </h1>
+
+        <p class="invitation-body">
+            Dieses Dokument ergänzt die Positionierung um das, was dort bewusst fehlt: den Mandatsträger. Wer bis hierher gelesen hat, hat die Methode geprüft, die Haltung geprüft und die Person geprüft. Damit sind die drei Fragen beantwortet, die vor einem Mandat stehen.
+        </p>
+
+        <div class="invitation-quote">
+            „Weil ich weiß, wie teuer Fehler in dieser Arbeit sind, lehne ich Aufträge ab, die ich nicht verantworten kann. Deshalb prüfe ich jedes Mandat selbst — und entscheide selbst."
+        </div>
+
+        <p class="invitation-body" style="margin-bottom: 8mm;">
+            Offen bleibt nur Ihre Lage. Die prüfen wir nicht per PDF, sondern im Gespräch. Wenn Sie dieses Dokument bis hierher gelesen haben, ist der nächste Schritt kein Erstgespräch mehr — es ist die <em>Mandatsprüfung</em>. Dreißig Minuten, wechselseitig, ohne Verpflichtung.
+        </p>
+
+        <div class="invitation-contact">
+            <div class="author">
+                <img src="portrait-dirk-invitation.png" alt="Dirk Brusch" class="photo">
+                <div>
+                    <div class="name">Dirk Brusch</div>
+                    <div class="role">Mindshift KI</div>
+                    <div class="tag">Mensch führt. KI folgt.</div>
+                </div>
+            </div>
+            <div class="details">
+                dirk.brusch@mindshift-ki.de<br>
+                mindshift-ki.de
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
